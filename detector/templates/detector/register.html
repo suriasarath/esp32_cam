@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOLO Camera API</title>
+</head>
+<body>
+  <main>
+    <h1>YOLO Camera API</h1>
+    {% if api_key %}
+      <h2>Your API key</h2>
+      <p>Copy this key now. It is shown only once.</p>
+      <pre>{{ api_key }}</pre>
+      <p>Send it in the <code>X-API-Key</code> header when uploading an image.</p>
+    {% else %}
+      <p>Register to create an API key for your ESP32-CAM.</p>
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <p><label>Username <input name="username" required autocomplete="username"></label></p>
+        <p><label>Password <input name="password" type="password" required autocomplete="new-password"></label></p>
+        <button type="submit">Register and create API key</button>
+      </form>
+    {% endif %}
+    <h2>Detection endpoint</h2>
+    <p><code>POST /api/detect/</code> with a JPEG image and your API key.</p>
+  </main>
+</body>
+</html>
