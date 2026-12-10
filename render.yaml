@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: esp32-cam-vd1h
+    runtime: python
+    buildCommand: pip install -r req.txt && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: esp32-cam-vd1h.onrender.com
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DB_PATH
+        value: /var/data/db.sqlite3
+      - key: DJANGO_MEDIA_ROOT
+        value: /var/data/media
+    disk:
+      name: esp32-cam-data
+      mountPath: /var/data
+      sizeGB: 1

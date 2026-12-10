@@ -10,10 +10,10 @@
 #include <HTTPClient.h>
 
 //Replace with your network credentials
-const char* ssid = "iot";
-const char* password = "datadata";
-const char* DETECTION_API_URL = "http://192.168.1.100:8000/api/detect/";
-const char* DETECTION_API_KEY = "yolo_pY6WshjFbTtxwPQP53zZwyKNGGQYQSvbfEjfriEM3y4";
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
+const char* DETECTION_API_URL = "https://esp32-cam-vd1h.onrender.com/api/detect/";
+const char* DETECTION_API_KEY = "YOUR_API_KEY";
 const unsigned long DETECTION_INTERVAL_MS = 10000;
 unsigned long lastDetectionUpload = 0;
 
