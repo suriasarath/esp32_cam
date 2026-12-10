@@ -67,3 +67,14 @@ immediately after connecting and then every 10 seconds.
 ```powershell
 python manage.py test
 ```
+
+## Render deployment
+
+Do not use `python manage.py runserver 0.0.0.0:80` for deployment. Use the
+included `render.yaml` configuration:
+
+- Build: `pip install -r req.txt && python manage.py migrate`
+- Start: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+- Set `DJANGO_DEBUG=0`
+- Set `DJANGO_ALLOWED_HOSTS` to the deployed hostname
+- Keep `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT` on a mounted persistent disk

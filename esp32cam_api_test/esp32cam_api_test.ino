@@ -16,8 +16,8 @@ const int OLED_HEIGHT = 64;
 Adafruit_SSD1306 display(OLED_WIDTH, OLED_HEIGHT, &Wire, -1);
 bool displayAvailable = false;
 
-const char* WIFI_SSID = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+const char* WIFI_SSID = "iot";
+const char* WIFI_PASSWORD = "datadata";
 const char* DETECTION_API_URL = "https://esp32-cam-vd1h.onrender.com/api/detect/";
 const char* DETECTION_API_KEY = "YOUR_API_KEY";
 
