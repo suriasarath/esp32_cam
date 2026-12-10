@@ -19,7 +19,7 @@ bool displayAvailable = false;
 const char* WIFI_SSID = "iot";
 const char* WIFI_PASSWORD = "datadata";
 const char* DETECTION_API_URL = "https://esp32-cam-vd1h.onrender.com/api/detect/";
-const char* DETECTION_API_KEY = "YOUR_API_KEY";
+const char* DETECTION_API_KEY = "yolo_XlaIC4ag1pVoq2Z1rLYyr3CpQrffYaLX8r48DLUlBuI";
 
 const unsigned long UPLOAD_INTERVAL_MS = 10000;
 unsigned long lastUpload = 0;

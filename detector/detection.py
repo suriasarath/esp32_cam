@@ -11,7 +11,12 @@ def get_model():
 
 
 def detect(image):
-    result = get_model().predict(source=image, verbose=False)[0]
+    result = get_model().predict(
+        source=image,
+        imgsz=640,
+        conf=0.25,
+        verbose=False,
+    )[0]
     detections = []
 
     for box in result.boxes:
